@@ -1,0 +1,21 @@
+# JARVIS — OPSIYONEL ses paketleri (V1.1)
+# ============================================================================
+# Bu dosya ZORUNLU DEGILDIR. Kurulum betigi once dener; kurulamazsa kurulum
+# DEVAM EDER ve JARVIS yazi sohbetiyle acilir (arayuzde kirmizi uyari).
+#
+# Neden ayri dosya:
+#   V1.0'da `pyaudio` requirements.txt icindeydi. Python 3.15 gibi yeni
+#   surumlerde PyAudio'nun hazir wheel'i yok → kaynaktan derleme → "Microsoft
+#   Visual C++ 14.0 or greater is required" → KURULUM KESILIYORDU.
+#
+# V1.1 ses yolu:
+#   sounddevice → PortAudio DLL'i wheel'in ICINDE gelir, derleme GEREKMEZ.
+#   soundfile   → libsndfile DLL'i wheel'in icinde; SFX/ses dosyasi okuma.
+#   numpy       → sounddevice'in veri tipi.
+#   pyaudio     → ALINMIYOR. Yalnizca hazir wheel varsa (Windows'ta 3.14'e kadar
+#                 cp314 wheel'i var) kurulum betigi "best-effort" dener;
+#                 ASLA kaynaktan derlenmez.
+
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.26
